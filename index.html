@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#151b17">
+  <meta name="description" content="سه پیشنهاد برای تیم‌بیلدینگ دپارتمان منیجمنت در چهارشنبه ۱۱ آذر. برنامه‌ها را ببین و به انتخابت رأی بده.">
+  <title>تیم‌بیلدینگ منیجمنت | ۱۱ آذر</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="top wrap">
+    <a class="brand" href="#home"><span aria-hidden="true">✳</span> تیم‌بیلدینگ منیجمنت</a>
+    <a class="top-link" href="#plans">مقایسهٔ برنامه‌ها</a>
+  </header>
+  <main id="home" class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="date"><span></span> چهارشنبه، ۱۱ آذر ۱۴۰۵</p>
+        <h1 id="hero-title">چهارشنبه<br><em>با هم.</em></h1>
+        <p class="intro">بردگیم و شام، رقابت در اپال یا دورهمی در ویلا؟ برنامه‌ها رو ببین و به هر گزینه‌ای که دوست داری رأی بده.</p>
+        <a class="button primary" href="#plans">دیدن برنامه‌ها</a>
+      </div>
+      <section class="hero-photo" aria-label="عکس‌های برنامه‌ها" aria-roledescription="گالری چرخشی">
+        <div class="hero-controls" hidden>
+          <button type="button" class="hero-rotation">توقف پخش</button>
+          <div class="hero-picks" role="group" aria-label="انتخاب عکس">
+            <button type="button" aria-label="نمایش عکس ریپابلیک" aria-pressed="true"></button>
+            <button type="button" aria-label="نمایش عکس اپال" aria-pressed="false"></button>
+            <button type="button" aria-label="نمایش عکس نمونهٔ ویلا" aria-pressed="false"></button>
+          </div>
+        </div>
+        <a class="hero-slide is-active" href="#plans">
+          <img class="republic-cover" src="./assets/republic-cover.webp" alt="قفسهٔ بازی‌ها و فضای نشستن کافه" fetchpriority="high">
+          <span class="hero-caption"><small>۴ ساعت بازی + شام</small><strong>کافه گیم ریپابلیک</strong></span>
+        </a>
+        <a class="hero-slide" href="#plans" inert>
+          <img src="./assets/opal.webp" fetchpriority="low" alt="لاین‌های سالن بولینگ اپال">
+          <span class="hero-caption"><small>۲ ساعت بازی + فودکورت</small><strong>گیم‌کلاب اپال</strong></span>
+        </a>
+        <a class="hero-slide" href="#plans" inert>
+          <img src="./assets/villa.jpg" fetchpriority="low" alt="میز شام و مهمان‌ها در حیاط ویلا">
+          <span class="hero-caption"><small>عکس نمونه</small><strong>دورهمی در ویلا</strong></span>
+        </a>
+        <span class="hero-mark" aria-hidden="true">✳</span>
+      </section>
+    </section>
+    <section id="plans" aria-labelledby="plans-title">
+      <div class="section-title">
+        <h2 id="plans-title">کدام برنامه رو انتخاب می‌کنی؟</h2>
+        <p>می‌تونی به چند برنامه رأی بدی. جزئیات هر گزینه رو جداگانه ببین.</p>
+      </div>
+      <div class="choices" role="tablist" aria-label="گزینه‌های تیم‌بیلدینگ"></div>
+      <div id="plan-detail" class="detail" role="tabpanel" tabindex="0"></div>
+      <noscript>برای دیدن گزینه‌ها و ثبت رأی، جاوااسکریپت مرورگرت رو فعال کن.</noscript>
+    </section>
+  </main>
+  <footer class="wrap footer"><span>تیم‌بیلدینگ دپارتمان منیجمنت</span><span>چهارشنبه، ۱۱ آذر</span></footer>
+  <dialog id="vote-dialog" aria-labelledby="vote-title">
+    <form id="vote-form">
+      <button class="close" type="button" aria-label="بستن">×</button>
+      <h2 id="vote-title">ثبت رأی</h2>
+      <p class="chosen"></p>
+      <label for="voter">نام و نام خانوادگی</label>
+      <input id="voter" name="voter" autocomplete="name" required maxlength="80" placeholder="نامت رو بنویس" autofocus>
+      <p class="privacy">نام و انتخابت برای برگزارکننده ایمیل می‌شه.</p>
+      <button class="button primary submit" type="submit">تأیید و ارسال رأی</button>
+      <p class="form-status" role="status" aria-live="polite"></p>
+    </form>
+  </dialog>
+</body>
+</html>
