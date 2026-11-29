@@ -1,3 +1,7 @@
+const voteClosesAt = Date.parse("2026-11-29T11:31:10.000Z");
+const closedMessage = "مهلت رأی‌گیری به پایان رسید.";
+let votingClosed = Date.now() >= voteClosesAt;
+
 const plans = [
   {
     id: "republic",
@@ -109,13 +113,17 @@ function showPlan(index) {
         <section><h4>معایب</h4><ul>${plan.cons.map(text => `<li>${text}</li>`).join("")}</ul></section>
       </div>
       <div class="detail-actions">
-        ${recorded.has(plan.id)
+        ${votingClosed ? `<p role="status">${closedMessage}</p>` : recorded.has(plan.id)
           ? '<p>رأی‌ات برای این گزینه ثبت شد.</p>'
           : '<button class="button primary" data-vote type="button">به این گزینه رأی می‌دم</button>'}
       </div>
     </div>
   `;
   detail.querySelector("[data-vote]")?.addEventListener("click", () => {
+    if (Date.now() >= voteClosesAt) {
+      refreshVotingDeadline();
+      return;
+    }
     form.reset();
     voter.disabled = false;
     voter.setCustomValidity("");
@@ -127,6 +135,20 @@ function showPlan(index) {
     dialog.querySelector(".chosen").textContent = plan.title;
     dialog.showModal();
   });
+}
+
+function refreshVotingDeadline() {
+  if (Date.now() < voteClosesAt) return;
+  if (!votingClosed) {
+    votingClosed = true;
+    showPlan(active);
+  }
+  if (dialog.open && !voter.disabled) {
+    voter.disabled = true;
+    submit.disabled = true;
+    status.classList.remove("success");
+    status.textContent = closedMessage;
+  }
 }
 
 tabs.forEach((tab, index) => tab.addEventListener("click", () => showPlan(index)));
@@ -155,6 +177,7 @@ dialog.addEventListener("cancel", event => {
 voter.addEventListener("input", () => voter.setCustomValidity(""));
 
 async function sendVote(name, plan) {
+  if (Date.now() >= voteClosesAt) return "closed";
   const formId = "0c0ad508bab8da69343356689d8264f3";
   const relay = await fetch(`https://formsubmit.co/ajax/${formId}`, {
     method: "POST",
@@ -176,6 +199,10 @@ async function sendVote(name, plan) {
 
 form.addEventListener("submit", async event => {
   event.preventDefault();
+  if (Date.now() >= voteClosesAt) {
+    refreshVotingDeadline();
+    return;
+  }
   if (submit.disabled) return;
   const name = voter.value.trim();
   if (name.length < 2) {
@@ -191,6 +218,11 @@ form.addEventListener("submit", async event => {
   let sent = false;
   try {
     const result = await sendVote(name, plan);
+    if (result === "closed") {
+      refreshVotingDeadline();
+      status.textContent = closedMessage;
+      return;
+    }
     if (result !== "sent") {
       status.textContent = result === "setup"
         ? "دریافت رأی هنوز فعال نشده. بعداً دوباره امتحان کن."
@@ -213,7 +245,7 @@ form.addEventListener("submit", async event => {
     close.disabled = false;
     if (sent) {
       close.focus();
-    } else {
+    } else if (!votingClosed) {
       submit.disabled = false;
       submit.textContent = "تأیید و ارسال رأی";
     }
@@ -221,6 +253,10 @@ form.addEventListener("submit", async event => {
 });
 
 showPlan(0);
+if (!votingClosed) {
+  setTimeout(refreshVotingDeadline, Math.max(0, voteClosesAt - Date.now()));
+  document.addEventListener("visibilitychange", refreshVotingDeadline);
+}
 
 const gallery = document.querySelector(".hero-photo");
 const slides = [...gallery.querySelectorAll(".hero-slide")];
